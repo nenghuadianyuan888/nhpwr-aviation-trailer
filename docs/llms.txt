@@ -15,7 +15,134 @@
 - 产品中心: https://trailer.nhpwr.com/products.html
 - 解决方案: https://trailer.nhpwr.com/solutions.html
 - 技术资讯: https://trailer.nhpwr.com/tech.html
-- 新闻中心: https://trailer.nhpwr.com/news.html
+- 新闻中心: https://trailer.nhpwr.com/news.html（共 20008 篇）
 - 联系我们: https://trailer.nhpwr.com/contact.html
 - FAQ: https://trailer.nhpwr.com/faq.html
 - English: https://trailer.nhpwr.com/en/
+
+## 最新文章（共 20008 篇，完整清单见 sitemap 分片）
+- [港口码头180kVA航空GPU电源拖车预算：影响价格的配置项](https://trailer.nhpwr.com/news/trl-buy-fb46592454.html) — 2026-12-30
+- [eVTOL测试场180kVA航空GPU电源拖车来图定制：询价要提供的参数](https://trailer.nhpwr.com/news/trl-buy-7e2a3f75e6.html) — 2026-12-30
+- [维修机库机库地面电源哪家好：报价构成与配置说明](https://trailer.nhpwr.com/news/trl-buy-5a4ea2bcd4.html) — 2026-12-30
+- [喷漆机库90kVA航空GPU电源拖车选型报价：价格与配置怎么比](https://trailer.nhpwr.com/news/trl-buy-5909a184f3.html) — 2026-12-30
+- [定检机库桥载400Hz电源报价单：配置清单与交期说明](https://trailer.nhpwr.com/news/trl-buy-a45a6819e9.html) — 2026-12-30
+- [野战机场桥载400Hz电源品牌：配置清单与交期说明](https://trailer.nhpwr.com/news/trl-buy-8f3bc51028.html) — 2026-12-30
+- [支线机场飞机直线加电配电柜预算：采购前要确认的事项](https://trailer.nhpwr.com/news/trl-buy-6856724da8.html) — 2026-12-30
+- [近机位机库固定式28V直流电源批发价格：价格与配置怎么比](https://trailer.nhpwr.com/news/trl-buy-f6642d19ac.html) — 2026-12-30
+- [试飞站桥载400Hz电源性价比：影响价格的配置项](https://trailer.nhpwr.com/news/trl-buy-fe1048c347.html) — 2026-12-30
+- [舰载甲板航空电源车租赁选型：按负载核算功率与压降](https://trailer.nhpwr.com/news/trl-select-ba24ff1d39.html) — 2026-12-30
+- [航空会展航空地面电源车选型：按电压、功率、线缆三步确定](https://trailer.nhpwr.com/news/trl-select-71f7fcdbfb.html) — 2026-12-30
+- [地面电源电缆选型：按电压、功率、线缆三步确定](https://trailer.nhpwr.com/news/trl-select-8eb3bf4a25.html) — 2026-12-30
+- [军用机场航空电源车租赁电压怎么选：选型要点与参数对照](https://trailer.nhpwr.com/news/trl-select-e481f17d1e.html) — 2026-12-30
+- [远机位飞机直线加电配电柜多大功率：从工况到配置清单](https://trailer.nhpwr.com/news/trl-select-9789fbf953.html) — 2026-12-30
+- [航电实验室28V航空地面电源车配套方案：怎么选：三个参数定档](https://trailer.nhpwr.com/news/trl-select-e4d15dc7d8.html) — 2026-12-30
+- [港口码头机库固定式28V直流电源选型参数：从工况到配置清单](https://trailer.nhpwr.com/news/trl-select-74ac88f950.html) — 2026-12-30
+- [舰载甲板航空GPU电源拖车如何计算：从工况到配置清单](https://trailer.nhpwr.com/news/trl-select-79c456f42f.html) — 2026-12-30
+- [航空会展桥载400Hz电源选型要点：选型要点与参数对照](https://trailer.nhpwr.com/news/trl-select-b8b5165ad4.html) — 2026-12-30
+- [军用机场180kVA航空GPU电源拖车选型要点：按电压、功率、线缆三步确定](https://trailer.nhpwr.com/news/trl-select-dc6f004cfc.html) — 2026-12-30
+- [无人机试飞场28V航空地面电源车如何计算：选型要点与参数对照](https://trailer.nhpwr.com/news/trl-select-afa8d685b5.html) — 2026-12-30
+- [寒区机场地面电源电缆选型表：选型要点与参数对照](https://trailer.nhpwr.com/news/trl-select-d7a7fcedef.html) — 2026-12-30
+- [维修机库机库地面电源使用寿命：从原理到现场参数](https://trailer.nhpwr.com/news/trl-tech-4a919ea6c1.html) — 2026-12-30
+- [野战机场飞机直线加电设备技术参数：从原理到现场参数](https://trailer.nhpwr.com/news/trl-tech-b46f172a9c.html) — 2026-12-30
+- [航空院校桥载电源损耗：关键参数与常见误区](https://trailer.nhpwr.com/news/trl-tech-291b4c1e9c.html) — 2026-12-30
+- [高原机场200kVA航空地面电源车效率：原理、参数与计算示例](https://trailer.nhpwr.com/news/trl-tech-20459ce996.html) — 2026-12-30
+- [应急保障点机库地面电源控制方式：参数口径与计算过程](https://trailer.nhpwr.com/news/trl-tech-c647641004.html) — 2026-12-30
+- [喷漆机库28V航空地面电源车拓扑结构：关键参数与常见误区](https://trailer.nhpwr.com/news/trl-tech-a8fddce13e.html) — 2026-12-30
+- [试飞站航空电源车租赁通信协议：原理、参数与计算示例](https://trailer.nhpwr.com/news/trl-tech-3b196ead0d.html) — 2026-12-30
+- [试飞基地移动式航空电源特性曲线：从原理到现场参数](https://trailer.nhpwr.com/news/trl-tech-b2f57e8e6b.html) — 2026-12-30
+- [干线机场机坪机库固定式28V直流电源绝缘：从原理到现场参数](https://trailer.nhpwr.com/news/trl-tech-6e276b4769.html) — 2026-12-30
+- [航空会展航空GPU电源拖车工作原理：原理、参数与计算示例](https://trailer.nhpwr.com/news/trl-tech-088dca628a.html) — 2026-12-30
+- [寒区机场60kVA航空GPU电源拖车操作规程：日常点检与处理要点](https://trailer.nhpwr.com/news/trl-maint-bf93d40de9.html) — 2026-12-30
+- [高原机场桥载电源维修手册：维护周期与检查项](https://trailer.nhpwr.com/news/trl-maint-d8ea5f57a2.html) — 2026-12-30
+- [飞机总装线直线加电插座箱输出电压不稳：现场处理与预防措施](https://trailer.nhpwr.com/news/trl-maint-e29a6e2f7e.html) — 2026-12-30
+- [喷漆机库机库固定式28V直流电源调试：日常点检与处理要点](https://trailer.nhpwr.com/news/trl-maint-8b67667386.html) — 2026-12-30
+- [航电实验室桥载28V直流电源点检：原因分析与排查顺序](https://trailer.nhpwr.com/news/trl-maint-4b0165ddfd.html) — 2026-12-30
+- [eVTOL测试场直线加电插座箱常见故障：现场处理与预防措施](https://trailer.nhpwr.com/news/trl-maint-cae4df09e9.html) — 2026-12-30
+- [180kVA 航空GPU电源拖车交付大型机场](https://trailer.nhpwr.com/news/2026-12-29-180kva-trailer.html) — 2026-12-29
+- [远机位桥载400Hz电源供应商：配置清单与交期说明](https://trailer.nhpwr.com/news/trl-buy-8e0f4b5eaa.html) — 2026-12-29
+- [试飞站桥载28V直流电源报价：报价构成与配置说明](https://trailer.nhpwr.com/news/trl-buy-3be7d743db.html) — 2026-12-29
+- [近机位航空电源车租赁质保：询价要提供的参数](https://trailer.nhpwr.com/news/trl-buy-0d36a1dd5b.html) — 2026-12-29
+- [无人机试飞场航空地面电源车来图定制：报价构成与配置说明](https://trailer.nhpwr.com/news/trl-buy-8200f70e6e.html) — 2026-12-29
+- [维修机库机库固定式400Hz电源交期：采购前要确认的事项](https://trailer.nhpwr.com/news/trl-buy-f69f40c55c.html) — 2026-12-29
+- [舰载甲板地面电源电缆来图定制：价格与配置怎么比](https://trailer.nhpwr.com/news/trl-buy-5884313e83.html) — 2026-12-29
+- [港口码头28V航空地面电源车来图定制：配置清单与交期说明](https://trailer.nhpwr.com/news/trl-buy-9f4c6a7af1.html) — 2026-12-29
+- [高原机场机库固定式400Hz电源质保：采购前要确认的事项](https://trailer.nhpwr.com/news/trl-buy-9b20e914f3.html) — 2026-12-29
+- [寒区机场机库固定式28V直流电源定制：报价构成与配置说明](https://trailer.nhpwr.com/news/trl-buy-e04a515f85.html) — 2026-12-29
+- [远机位移动式航空电源线径怎么选：配置逻辑与算例](https://trailer.nhpwr.com/news/trl-select-73e8fe5314.html) — 2026-12-29
+- [航电实验室航空GPU电源拖车线径怎么选：配置逻辑与算例](https://trailer.nhpwr.com/news/trl-select-f0cd9b0937.html) — 2026-12-29
+- [应急保障点直线加电插座箱选型参数：配置逻辑与算例](https://trailer.nhpwr.com/news/trl-select-41d60f6456.html) — 2026-12-29
+- [维修培训中心航空GPU电源拖车选型参数：选型要点与参数对照](https://trailer.nhpwr.com/news/trl-select-0352ec9e5c.html) — 2026-12-29
+- [野战机场直线加电插座箱配套方法：选型要点与参数对照](https://trailer.nhpwr.com/news/trl-select-3d41c6bb2f.html) — 2026-12-29
+- [试飞基地200kVA航空地面电源车怎么选：配置逻辑与算例](https://trailer.nhpwr.com/news/trl-select-1389644589.html) — 2026-12-29
+- [舰载甲板直线加电插座箱怎么选：按负载核算功率与压降](https://trailer.nhpwr.com/news/trl-select-f5b2be827f.html) — 2026-12-29
+- [28V航空地面电源车型号对比：选型要点与参数对照](https://trailer.nhpwr.com/news/trl-select-0f2625e5c3.html) — 2026-12-29
+- [野战机场飞机直线加电配电柜规格型号：怎么选：三个参数定档](https://trailer.nhpwr.com/news/trl-select-11dafed55c.html) — 2026-12-29
+- [航电实验室200kVA航空地面电源车散热：计算方法与验证](https://trailer.nhpwr.com/news/trl-tech-07761314f8.html) — 2026-12-29
+- [维修机库180kVA航空GPU电源拖车可靠性：参数口径与计算过程](https://trailer.nhpwr.com/news/trl-tech-b3961df7ee.html) — 2026-12-29
+- [寒区机场200kVA航空地面电源车测试方法：参数口径与计算过程](https://trailer.nhpwr.com/news/trl-tech-b23ae0917e.html) — 2026-12-29
+- [野战机场移动式航空电源绝缘：计算方法与验证](https://trailer.nhpwr.com/news/trl-tech-cd0e3569bd.html) — 2026-12-29
+- [通航机场飞机直线加电设备安装：从告警到定位的检查表](https://trailer.nhpwr.com/news/trl-maint-bc115f0b6f.html) — 2026-12-29
+- [航空会展桥载28V直流电源维修：从告警到定位的检查表](https://trailer.nhpwr.com/news/trl-maint-65bc449945.html) — 2026-12-29
+- [野战机场航空GPU电源拖车维修：日常点检与处理要点](https://trailer.nhpwr.com/news/trl-maint-88dfbbbc44.html) — 2026-12-29
+- [喷漆机库移动式航空电源保养：日常点检与处理要点](https://trailer.nhpwr.com/news/trl-maint-20acab1efd.html) — 2026-12-29
+- [军用机场直线加电插座箱保养：现场处理与预防措施](https://trailer.nhpwr.com/news/trl-maint-309284be7a.html) — 2026-12-29
+- [干线机场机坪机库地面电源排查：日常点检与处理要点](https://trailer.nhpwr.com/news/trl-maint-48cffb9985.html) — 2026-12-29
+- [海岛机场60kVA航空GPU电源拖车接地：原因分析与排查顺序](https://trailer.nhpwr.com/news/trl-maint-9facc647e9.html) — 2026-12-29
+- [机库固定式400Hz电源报警处理：从告警到定位的检查表](https://trailer.nhpwr.com/news/trl-maint-6b9862a855.html) — 2026-12-29
+- [60kVA航空GPU电源拖车报价单：价格与配置怎么比](https://trailer.nhpwr.com/news/trl-buy-04d595fb87.html) — 2026-12-28
+- [干线机场机坪180kVA航空GPU电源拖车售后：配置清单与交期说明](https://trailer.nhpwr.com/news/trl-buy-e0a732e147.html) — 2026-12-28
+- [MRO维修厂200kVA航空地面电源车厂家：询价要提供的参数](https://trailer.nhpwr.com/news/trl-buy-1bc8d3130c.html) — 2026-12-28
+- [航电实验室飞机直线加电配电柜报价：配置清单与交期说明](https://trailer.nhpwr.com/news/trl-buy-9fdf6aea9e.html) — 2026-12-28
+- [应急保障点90kVA航空GPU电源拖车采购：配置清单与交期说明](https://trailer.nhpwr.com/news/trl-buy-701b8e07d8.html) — 2026-12-28
+- [航电实验室桥载电源哪家好：询价要提供的参数](https://trailer.nhpwr.com/news/trl-buy-53d8f85aec.html) — 2026-12-28
+- [航空院校桥载400Hz电源价格：价格与配置怎么比](https://trailer.nhpwr.com/news/trl-buy-7bbe88dc95.html) — 2026-12-28
+- [维修机库桥载28V直流电源成本：报价构成与配置说明](https://trailer.nhpwr.com/news/trl-buy-576f1fef0f.html) — 2026-12-28
+- [港口码头200kVA航空地面电源车方案报价：采购前要确认的事项](https://trailer.nhpwr.com/news/trl-buy-cd739277e3.html) — 2026-12-28
+- [定检机库机库固定式400Hz电源性价比：采购前要确认的事项](https://trailer.nhpwr.com/news/trl-buy-9c6cca8726.html) — 2026-12-28
+- [舰载甲板90kVA航空GPU电源拖车来图定制：采购前要确认的事项](https://trailer.nhpwr.com/news/trl-buy-6206dc0603.html) — 2026-12-28
+- [定检机库地面电源电缆价格：配置清单与交期说明](https://trailer.nhpwr.com/news/trl-buy-d00d7aaa63.html) — 2026-12-28
+- [海岛机场移动式航空电源报价单：价格与配置怎么比](https://trailer.nhpwr.com/news/trl-buy-4eeffb9d4d.html) — 2026-12-28
+- [通航机场飞机直线加电配电柜选型：怎么选：三个参数定档](https://trailer.nhpwr.com/news/trl-select-47944386d8.html) — 2026-12-28
+- [通航机场90kVA航空GPU电源拖车配置方案：选型要点与参数对照](https://trailer.nhpwr.com/news/trl-select-7c2b2bc761.html) — 2026-12-28
+- [航空会展机库固定式400Hz电源规格型号：选型要点与参数对照](https://trailer.nhpwr.com/news/trl-select-49eae4bb07.html) — 2026-12-28
+- [支线机场90kVA航空GPU电源拖车型号对比：怎么选：三个参数定档](https://trailer.nhpwr.com/news/trl-select-683d6468e7.html) — 2026-12-28
+- [MRO维修厂机库地面电源型号对比：按负载核算功率与压降](https://trailer.nhpwr.com/news/trl-select-1a29ae10cf.html) — 2026-12-28
+- [干线机场机坪直线加电插座箱选型：从工况到配置清单](https://trailer.nhpwr.com/news/trl-select-6a5be2e0e6.html) — 2026-12-28
+- [直升机停机坪飞机直线加电配电柜怎么选：选型要点与参数对照](https://trailer.nhpwr.com/news/trl-select-65d112ec34.html) — 2026-12-28
+- [应急保障点180kVA航空GPU电源拖车选型指南：配置逻辑与算例](https://trailer.nhpwr.com/news/trl-select-b8031c90f6.html) — 2026-12-28
+- [港口码头桥载28V直流电源选型：从工况到配置清单](https://trailer.nhpwr.com/news/trl-select-e6b2d5e7c3.html) — 2026-12-28
+- [野战机场桥载28V直流电源选型要点：按负载核算功率与压降](https://trailer.nhpwr.com/news/trl-select-a767e2ba24.html) — 2026-12-28
+- [航空会展航空GPU电源拖车配套方法：怎么选：三个参数定档](https://trailer.nhpwr.com/news/trl-select-df436c938d.html) — 2026-12-28
+- [海岛机场90kVA航空GPU电源拖车如何选型：按负载核算功率与压降](https://trailer.nhpwr.com/news/trl-select-129a832c08.html) — 2026-12-28
+- [桥载400Hz电源配套方法：按电压、功率、线缆三步确定](https://trailer.nhpwr.com/news/trl-select-d7e3329ea0.html) — 2026-12-28
+- [港口码头机库固定式28V直流电源配套方案：按负载核算功率与压降](https://trailer.nhpwr.com/news/trl-select-2836a9c3d5.html) — 2026-12-28
+- [航电实验室飞机直线加电设备散热：关键参数与常见误区](https://trailer.nhpwr.com/news/trl-tech-f70ac2e136.html) — 2026-12-28
+- [MRO维修厂60kVA航空GPU电源拖车压降：原理、参数与计算示例](https://trailer.nhpwr.com/news/trl-tech-cd3bbec676.html) — 2026-12-28
+- [航空院校桥载28V直流电源测试方法：原理、参数与计算示例](https://trailer.nhpwr.com/news/trl-tech-ba6daed510.html) — 2026-12-28
+- [近机位桥载电源损耗：关键参数与常见误区](https://trailer.nhpwr.com/news/trl-tech-9edc0b766c.html) — 2026-12-28
+- [航空会展28V航空地面电源车特性曲线：工程师视角的拆解](https://trailer.nhpwr.com/news/trl-tech-d850cfb546.html) — 2026-12-28
+- [海岛机场飞机直线加电配电柜温升：从原理到现场参数](https://trailer.nhpwr.com/news/trl-tech-38351ed796.html) — 2026-12-28
+- [海岛机场机库固定式28V直流电源排查：从告警到定位的检查表](https://trailer.nhpwr.com/news/trl-maint-8273abc3d0.html) — 2026-12-28
+- [高原机场90kVA航空GPU电源拖车调试：排查步骤与复位条件](https://trailer.nhpwr.com/news/trl-maint-a260ddbd13.html) — 2026-12-28
+- [应急保障点90kVA航空GPU电源拖车接线：原因分析与排查顺序](https://trailer.nhpwr.com/news/trl-maint-d9883c0cf4.html) — 2026-12-28
+- [eVTOL测试场200kVA航空地面电源车校准：排查步骤与复位条件](https://trailer.nhpwr.com/news/trl-maint-0db350af3d.html) — 2026-12-28
+- [直升机停机坪机库固定式28V直流电源售后：配置清单与交期说明](https://trailer.nhpwr.com/news/trl-buy-3b8f07208e.html) — 2026-12-27
+- [舰载甲板200kVA航空地面电源车报价单：采购前要确认的事项](https://trailer.nhpwr.com/news/trl-buy-52b1369ec6.html) — 2026-12-27
+- [无人机试飞场飞机直线加电设备供应商：报价构成与配置说明](https://trailer.nhpwr.com/news/trl-buy-c18afe09e5.html) — 2026-12-27
+- [航空会展桥载28V直流电源来图定制：采购前要确认的事项](https://trailer.nhpwr.com/news/trl-buy-d5c92fa521.html) — 2026-12-27
+- [维修机库航空电源车租赁价格：价格与配置怎么比](https://trailer.nhpwr.com/news/trl-buy-b434d92fed.html) — 2026-12-27
+- [飞机总装线地面电源电缆采购：价格与配置怎么比](https://trailer.nhpwr.com/news/trl-buy-9d85b12366.html) — 2026-12-27
+- [野战机场地面电源电缆售后：价格与配置怎么比](https://trailer.nhpwr.com/news/trl-buy-8cce3c2863.html) — 2026-12-27
+- [试飞站移动式航空电源定制：询价要提供的参数](https://trailer.nhpwr.com/news/trl-buy-edb3ea96bf.html) — 2026-12-27
+- [远机位直线加电插座箱成本：询价要提供的参数](https://trailer.nhpwr.com/news/trl-buy-f0e7b62567.html) — 2026-12-27
+- [寒区机场航空地面电源车哪家好：报价构成与配置说明](https://trailer.nhpwr.com/news/trl-buy-f0ef24111f.html) — 2026-12-27
+- [喷漆机库28V航空地面电源车品牌：影响价格的配置项](https://trailer.nhpwr.com/news/trl-buy-ed66efc0f4.html) — 2026-12-27
+- [港口码头机库固定式28V直流电源交期：采购前要确认的事项](https://trailer.nhpwr.com/news/trl-buy-0d45f618c9.html) — 2026-12-27
+- [通航机场航空GPU电源拖车品牌：询价要提供的参数](https://trailer.nhpwr.com/news/trl-buy-3fa0d3a3fc.html) — 2026-12-27
+- [军用机场28V航空地面电源车型号对比：选型要点与参数对照](https://trailer.nhpwr.com/news/trl-select-ce98851e5e.html) — 2026-12-27
+- [飞机总装线机库固定式28V直流电源电压怎么选：从工况到配置清单](https://trailer.nhpwr.com/news/trl-select-806b243272.html) — 2026-12-27
+
+## 数据索引
+- sitemap: https://trailer.nhpwr.com/sitemap.xml
+- AI index: https://trailer.nhpwr.com/ai-index.json（分片 ai-index-1.json 起）
+- RSS: https://trailer.nhpwr.com/rss.xml

@@ -25,7 +25,7 @@ html_set = {rel(p).replace(os.sep, "/") for p in pages}
 for f in pages:
     s = read(f)
     r = rel(f)
-    is_en = r.startswith("en/")
+    is_en = r.startswith("en/") or '<html lang="en"' in s[:400]
     m = re.search(r"<title>(.*?)</title>", s, re.S)
     title = html.unescape(m.group(1).strip()) if m else ""
     m = re.search(r'<meta name="description" content="(.*?)"', s)
@@ -91,7 +91,17 @@ for f in pages:
             errors.append(f"{r}: 内链不在页面集 {href}")
 
 sm = read(os.path.join(DOCS, "sitemap.xml"))
-locs = set(re.findall(r"<loc>(.*?)</loc>", sm))
+locs = set()
+if "<sitemapindex" in sm:
+    for su in re.findall(r"<loc>(.*?)</loc>", sm):
+        fn = su[len(DOMAIN):].lstrip("/")
+        fp = os.path.join(DOCS, fn)
+        if not os.path.exists(fp):
+            errors.append("sitemap 分片缺失: " + fn)
+            continue
+        locs |= set(re.findall(r"<loc>(.*?)</loc>", read(fp)))
+else:
+    locs = set(re.findall(r"<loc>(.*?)</loc>", sm))
 for u in locs:
     p = u[len(DOMAIN):].lstrip("/") or "index.html"
     if p.endswith("/"):
@@ -110,7 +120,19 @@ for name in ("robots.txt", "llms.txt", "ai-index.json", "rss.xml", "CNAME"):
     if not os.path.exists(fp) or os.path.getsize(fp) < 8:
         errors.append("缺少索引文件: " + name)
 ai = json.load(open(os.path.join(DOCS, "ai-index.json"), encoding="utf-8"))
-for pg in ai.get("pages", []):
+ai_pages = list(ai.get("pages", []))
+for sh in ai.get("shards", []):
+    fp = os.path.join(DOCS, sh["file"])
+    if not os.path.exists(fp):
+        errors.append("ai-index 分片缺失: " + sh["file"])
+        continue
+    try:
+        ai_pages += json.load(open(fp, encoding="utf-8")).get("pages", [])
+    except Exception as e:
+        errors.append("ai-index 分片解析失败 %s %s" % (sh["file"], e))
+if ai.get("total") and len(ai_pages) != ai["total"]:
+    warns.append("ai-index 覆盖数量 %d 与 total %d 不一致" % (len(ai_pages), ai["total"]))
+for pg in ai_pages:
     p = pg["url"][len(DOMAIN):].lstrip("/") or "index.html"
     if p.endswith("/"):
         p = p + "index.html"

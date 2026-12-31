@@ -3,7 +3,7 @@
 用法: cd <site_dir> && python3 gen.py  -> 输出 docs/
 站点数据来自同目录 site.py: SITE, COMPANY
 """
-import os, sys, json, html, shutil, datetime, hashlib
+import os, sys, json, html, shutil, datetime, hashlib, gzip
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
@@ -15,14 +15,49 @@ TODAY = datetime.date.today().isoformat()
 EN = SITE.get("lang") == "en"
 EP = "" if EN else "/en"   # 英文站点根路径前缀
 
-# 每日自动发文写入的增量新闻（tools/extra_news.json），置顶显示
-_extra = os.path.join(ROOT, "tools", "extra_news.json")
-if os.path.exists(_extra):
-    try:
-        _ex = json.load(open(_extra, encoding="utf-8"))
-        SITE["news"] = [tuple(x) for x in _ex] + list(SITE["news"])
-    except Exception:
-        pass
+# ---------------------------------------------------------------- 新闻数据（原稿 + 每日增量 + 2 万篇扩词归档）
+def _news_dict(x, bulk=False):
+    if isinstance(x, dict):
+        d = dict(x)
+        d["date"] = str(d.get("date") or "2026-01-01")
+        d.setdefault("md", d["date"][5:])
+        d.setdefault("body", [["", [d.get("desc", "")] + list(SITE.get("about", []))]])
+        d.setdefault("cat", "")
+        d.setdefault("catkey", "")
+        d["bulk"] = bool(bulk)
+        return d
+    slug, dt, tt, sm = x[:4]
+    return dict(slug=slug, date="2026-" + str(dt), md=str(dt), title=tt, desc=sm, kw="",
+                cat="", catkey="", img=SITE["cats"][2]["img"] if len(SITE["cats"]) > 2 else SITE["cats"][0]["img"],
+                body=[["", [sm] + list(SITE.get("about", []))]], bulk=False)
+
+
+def _load_news():
+    out = []
+    for x in (SITE.get("news") or []):
+        out.append(_news_dict(x))
+    ex = os.path.join(ROOT, "tools", "extra_news.json")
+    if os.path.exists(ex):
+        try:
+            for x in json.load(open(ex, encoding="utf-8")):
+                out.append(_news_dict(x))
+        except Exception as e:
+            print("extra news load fail:", e)
+    bd = os.path.join(ROOT, "tools", "archive")
+    if os.path.isdir(bd):
+        for fn in sorted(os.listdir(bd)):
+            if fn.startswith("news-") and fn.endswith(".json.gz"):
+                try:
+                    with gzip.open(os.path.join(bd, fn), "rt", encoding="utf-8") as f:
+                        for x in json.load(f):
+                            out.append(_news_dict(x, bulk=True))
+                except Exception as e:
+                    print("archive load fail:", fn, e)
+    out.sort(key=lambda n: (n.get("date") or "2026-01-01"), reverse=True)
+    return out
+
+
+NEWS = _load_news()
 
 # ----------------------------------------------------------------- 工具
 def esc(s):
@@ -32,8 +67,66 @@ def esc(s):
 PAGES = []  # (path, title, desc, lastmod, kind)
 
 
+def _is_en(path):
+    return bool(EN) or path.startswith("/en/")
+
+
+def _cjk(s):
+    return any("\u4e00" <= ch <= "\u9fff" for ch in s)
+
+
+ZH_TAIL = " 济南能华航空电源厂家提供选型、报价与按机型定制。"
+EN_TAIL = " Nenghua Aviation Power is an aviation ground power manufacturer in Jinan, China."
+ITEM_KINDS = ("category", "product", "solution", "scene", "tech_item", "news_item")
+
+
+def norm_desc(path, title, desc, kind):
+    """SEO：每页唯一 description；英文页只用英文；长度 80–158 字符。"""
+    en = _is_en(path)
+    d = (desc or "").strip()
+    if kind == "products":
+        d = ("Nenghua aviation ground power products: %s. Custom voltage, power, connector and cable per aircraft type." % ", ".join(c["en"] for c in SITE["cats"])) if en else \
+            ("%s产品中心：%s，覆盖 1.5kW–200kW，按机型定制电压、功率与接口，支持选型报价。" % (SITE["brand"], "、".join(c["zh"] for c in SITE["cats"])))
+    elif kind == "solutions":
+        d = ("Aviation ground power solutions: %s. From hangar to flight-test stations." % ", ".join(s[2] for s in SITE["solutions"])) if en else \
+            ("%s解决方案：%s，从机库到试飞工位的地面供电与测试配电。" % (SITE["brand"], "、".join(s[1] for s in SITE["solutions"])))
+    elif kind == "scenes_list":
+        d = ("Aviation ground power application scenarios: %s." % ", ".join(s[2] for s in SITE["scenes"])) if en else \
+            ("%s应用场景：%s。" % (SITE["brand"], "、".join(s[1] for s in SITE["scenes"])))
+    elif kind == "tech_list":
+        d = "Technical guides on aviation ground power unit selection, 270V/540V HVDC, 400Hz GPU, cable voltage drop and ripple." if en else \
+            ("%s技术资讯：航空地面电源选型、270V/540V 航空高压直流、400Hz 中频电源、电缆压降与纹波等技术文章。" % SITE["brand"])
+    elif kind == "news_list":
+        d = "News and project deliveries of Nenghua Aviation Power: aviation ground power units, hangar distribution and battery chargers." if en else \
+            ("%s新闻中心：航空地面电源交付动态、机库配电项目、航空蓄电池充电机与行业资讯。" % SITE["brand"])
+    elif kind == "about":
+        d = ("About %s (%s): aviation ground power manufacturer in Jinan, China. 28V/28.5V DC, 270V/540V HVDC, 400Hz GPU and military start power." % (SITE["brand_en"], COMPANY["en"])) if en else \
+            ("关于%s：%s位于%s，专注航空地面电源研发制造，提供 28V/270V/540V 航空直流电源、400Hz 中频电源与军用启动电源。" % (SITE["brand"], COMPANY["name"], COMPANY["addr"]))
+    elif kind == "contact":
+        d = ("Contact %s: phone %s, mobile/WeChat %s, email %s, %s." % (SITE["brand_en"], COMPANY["tel"], COMPANY["mobile"], COMPANY["email"], COMPANY["addr_en"])) if en else \
+            ("联系%s：电话 %s，手机/微信 %s，邮箱 %s，地址 %s。" % (SITE["brand"], COMPANY["tel"], COMPANY["mobile"], COMPANY["email"], COMPANY["addr"]))
+    elif kind == "faq":
+        d = "FAQ about aviation ground power units: selection, 28V vs 28.5V, 400Hz GPU, battery charging and hangar power distribution." if en else \
+            ("%s常见问题：航空地面电源选型、28V/28.5V 区别、400Hz 中频电源、航空蓄电池充电与机库配电配套解答。" % SITE["brand"])
+    elif kind == "404":
+        d = "Page not found (404). Browse Nenghua aviation ground power units (28V DC, 115V 400Hz, 270V/540V HVDC) and solutions." if en else \
+            ("页面未找到（404）—%s航空地面电源产品、解决方案与技术资讯，请返回首页继续浏览。" % SITE["brand"])
+    if en and _cjk(d):
+        d = "%s - aviation ground power units (28V DC, 115V 400Hz, 270V/540V HVDC) by Nenghua Aviation Power, Jinan, China." % title
+    if kind in ITEM_KINDS and title and title not in d:
+        sep = ": " if en else "："
+        d = ("%s%s%s" % (title, sep, d)) if d else title
+    if kind == "home" and not en:
+        pass
+    while len(d) < 80:
+        d = d.rstrip("。. ；;，, ") + (EN_TAIL if en else ZH_TAIL)
+    if len(d) > 158:
+        d = d[:155].rstrip("，,、;；: ") + ("..." if en else "…")
+    return d
+
+
 def add_page(path, title, desc, kind="page"):
-    PAGES.append(dict(path=path, title=title, desc=desc, kind=kind, lastmod=TODAY))
+    PAGES.append(dict(path=path, title=title, desc=norm_desc(path, title, desc, kind), kind=kind, lastmod=TODAY))
 
 
 def w(path, text):
@@ -43,14 +136,51 @@ def w(path, text):
 
 
 # ----------------------------------------------------------------- 模板
-def head(title, desc, kw, path, alt=None, lang="zh-CN", ld=None):
+EN_MIRROR = {"/": "/en/", "/products.html": "/en/products.html", "/solutions.html": "/en/solutions.html",
+             "/about.html": "/en/about.html", "/contact.html": "/en/contact.html"}
+
+
+def _hreflang(path, en):
+    """中英双语页互相声明 hreflang + x-default；纯英文站（EN）不输出。"""
+    if EN:
+        return ""
+    if en:
+        zh = "/" if path == "/en/" else path[3:]
+        if zh not in EN_MIRROR and not zh.startswith(("/category/", "/product/", "/solution/")):
+            return ""
+        return ('<link rel="alternate" hreflang="zh-CN" href="%s"><link rel="alternate" hreflang="en" href="%s">'
+                '<link rel="alternate" hreflang="x-default" href="%s">') % (DOMAIN + zh, DOMAIN + path, DOMAIN + zh)
+    enp = EN_MIRROR.get(path) or ("/en" + path if path.startswith(("/category/", "/product/", "/solution/")) else None)
+    if not enp:
+        return ""
+    return ('<link rel="alternate" hreflang="zh-CN" href="%s"><link rel="alternate" hreflang="en" href="%s">'
+            '<link rel="alternate" hreflang="x-default" href="%s">') % (DOMAIN + path, DOMAIN + enp, DOMAIN + path)
+
+
+def kind_of(path):
+    p = path[3:] if path.startswith("/en/") else path
+    m = {"/": "home", "/products.html": "products", "/solutions.html": "solutions", "/scenes.html": "scenes_list",
+         "/tech.html": "tech_list", "/news.html": "news_list", "/about.html": "about", "/contact.html": "contact",
+         "/faq.html": "faq", "/404.html": "404"}
+    if p in m:
+        return m[p]
+    if p.startswith("/news/page/"):
+        return "news_page"
+    for pre, k in (("/category/", "category"), ("/product/", "product"), ("/solution/", "solution"),
+                   ("/scene/", "scene"), ("/tech/", "tech_item"), ("/news/", "news_item")):
+        if p.startswith(pre):
+            return k
+    return "page"
+
+
+def head(title, desc, kw, path, alt=None, lang=None, ld=None, kind=None):
+    en = (lang == "en") or EN or path.startswith("/en/")
+    lang = "en" if en else "zh-CN"
+    desc = norm_desc(path, title, desc, kind or kind_of(path))
     canonical = DOMAIN + path
     lds = "".join('<script type="application/ld+json">%s</script>' % json.dumps(x, ensure_ascii=False)
                   for x in (ld or []))
-    hre = ""
-    if alt:
-        hre = '<link rel="alternate" hreflang="zh-CN" href="%s"><link rel="alternate" hreflang="en" href="%s">' % (
-            DOMAIN + alt[0], DOMAIN + alt[1])
+    hre = _hreflang(path, en)
     return f"""<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -62,11 +192,16 @@ def head(title, desc, kw, path, alt=None, lang="zh-CN", ld=None):
 <link rel="canonical" href="{canonical}">
 {hre}
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="{esc(SITE['brand_en'] if en else SITE['brand'])}">
+<meta property="og:locale" content="{"en_US" if en else "zh_CN"}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{DOMAIN}/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(title)}">
+<meta name="twitter:description" content="{esc(desc)}">
+<meta name="theme-color" content="{SITE['accent']}">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css">
 {lds}
@@ -133,7 +268,7 @@ def footer(en=False):
         contact = f"""<p>{esc(COMPANY['en'])}</p><p>{esc(COMPANY['addr_en'])}</p>
 <p>Tel: {COMPANY['tel']} · Mobile / WeChat: {COMPANY['mobile']} · WhatsApp: {COMPANY['whatsapp']}</p>
 <p>Email: <a href="mailto:{COMPANY['email']}">{COMPANY['email']}</a></p>"""
-        idx = '<a href="/llms.txt">llms.txt</a>·<a href="/ai-index.json">ai-index.json</a>·<a href="/sitemap.xml">sitemap.xml</a>·<a href="/rss.xml">rss.xml</a>' + ('' if EN else '<a href="/en/sitemap.xml">en sitemap</a>')
+        idx = '<a href="/llms.txt">llms.txt</a>·<a href="/ai-index.json">ai-index.json</a>·<a href="/sitemap.xml">sitemap.xml</a>·<a href="/rss.xml">rss.xml</a>'
         cp = f"© {datetime.date.today().year} {esc(COMPANY['en'])} · Aviation Ground Power Unit Manufacturer"
     else:
         cols = [("产品中心", [("/products.html", "全部产品"), ("/products.html#" + SITE["cats"][0]["slug"], SITE["cats"][0]["zh"]),
@@ -224,8 +359,8 @@ def build_home(base, en=False):
 <a class="cc-img" href="{base}/category/{c['slug']}.html"><img src="/assets/img/{c['img']}" alt="{esc(nm)}" loading="lazy"><span class="cc-tag">{esc(nm)}</span></a>
 <div class="cc-b"><p>{esc(ds)}</p><ul>{links}</ul><a class="more" href="{base}/category/{c['slug']}.html">{"View more →" if en else "查看全部 →"}</a></div></div>"""
 
-    news = SITE["news"][:6]
-    news_html = "".join(f"""<a class="ncard" href="{base}/news/{n[0]}.html"><div class="nc-date"><b>{n[1]}</b><i>2026</i></div><div class="nc-b"><h3>{esc(n[2] if not en else n[2])}</h3><p>{esc(n[3])}</p><span class="more">{"Read more +" if en else "查看详情 +"}</span></div></a>""" for n in news)
+    news = NEWS[:6]
+    news_html = "".join(f"""<a class="ncard" href="{base}/news/{n['slug']}.html"><div class="nc-date"><b>{n.get('md', '')}</b><i>{(n.get('date') or '2026')[:4]}</i></div><div class="nc-b"><h3>{esc(n['title'])}</h3><p>{esc(n['desc'])}</p><span class="more">{"Read more +" if en else "查看详情 +"}</span></div></a>""" for n in news)
 
     sol = SITE["solutions"]
     sol_html = "".join(f"""<a class="scard" href="{base}/solution/{s[0]}.html"><span class="s-num">0{i+1}</span><h3>{esc(s[1])}</h3><p>{esc(s[3])}</p><span class="more">{"Details →" if en else "了解详情 →"}</span></a>""" for i, s in enumerate(sol[:4]))
@@ -302,7 +437,7 @@ def build_category(c, base, en=False):
     path = f"{base}/category/{c['slug']}.html"
     nm = c["en"] if en else c["zh"]
     ds = c["desc_en"] if en else c["desc"]
-    title = (nm + " | " + SITE["brand"]) if en else (nm + "_厂家型号参数_" + SITE["brand"])
+    title = ((nm + " Series | " + SITE["brand"]) if len(nm) < 40 else (nm[:38].rstrip() + " Series | " + SITE["brand"])) if en else (nm + "_厂家型号参数_" + SITE["brand"])
     prods = ""
     for p in c["prods"]:
         pn = p["en"] if en else p["zh"]
@@ -467,33 +602,142 @@ def build_article(a, base, en=False):
 <p class="lead">{esc(sm)}</p>{secs}
 <h3 class="h3">相关产品</h3><ul class="feat-list">{rel}</ul>
 <div class="cta-band"><div><h3>需要按机型确认选型？</h3><p>提供机型与供电要求，工程人员一对一回复。</p></div><a class="btn" href="/contact.html">咨询工程师</a></div></div></section>"""
-    return head(t + "_" + SITE["brand"], sm, SITE["kw"], path, ld=ld) + topbar(base, en) + header(base, "tech", en) + body + footer(en)
+    tt = t + "_" + SITE["brand"]
+    if len(tt) > 80:
+        tt = t[:80 - len(SITE["brand"]) - 2].rstrip() + "…_" + SITE["brand"]
+    return head(tt, sm, SITE["kw"], path, ld=ld) + topbar(base, en) + header(base, "tech", en) + body + footer(en)
 
 
-# 新闻
+# 新闻（含 2 万篇扩词归档）
+NEWS_PS = 48
+_RELCACHE = {}
+
+
+def _rel_for(idx, k=6):
+    """相关阅读：同分类环形相邻 k 篇（O(1) 索引，避免 O(N^2)）。"""
+    if "map" not in _RELCACHE:
+        bycat = {}
+        for i, x in enumerate(NEWS):
+            bycat.setdefault(x.get("catkey") or x.get("cat") or "", []).append(i)
+        relmap = {}
+        for cat, idxs in bycat.items():
+            m = len(idxs)
+            if m <= 1:
+                continue
+            step = min(k, m - 1)
+            for j, ix in enumerate(idxs):
+                relmap[ix] = [idxs[(j + d) % m] for d in range(1, step + 1)]
+        _RELCACHE["map"] = relmap
+    return [NEWS[j] for j in _RELCACHE["map"].get(idx, [])[:k]]
+
+
+def news_pages():
+    return max(1, (len(NEWS) + NEWS_PS - 1) // NEWS_PS)
+
+
 def build_news_list(base, en=False):
-    path = base + "/news.html"
-    cards = "".join(f'<a class="ncard" href="{base}/news/{n[0]}.html"><div class="nc-date"><b>{n[1]}</b><i>2026</i></div><div class="nc-b"><h3>{esc(n[2])}</h3><p>{esc(n[3])}</p><span class="more">{"Read more +" if en else "查看详情 +"}</span></div></a>' for n in SITE["news"])
-    title = "News | " + SITE["brand"] if en else "新闻中心_公司动态与行业资讯-" + SITE["brand"]
-    ld = [ld_breadcrumb([("首页", "/"), ("新闻中心", path)])]
-    body = hero_block(base, "News" if en else "新闻中心", "公司动态 · 交付案例 · 行业资讯", CATS[1]["img"], [("首页", "/"), ("新闻中心", None)], en) + \
-        f'<section class="sec"><div class="container"><div class="news-grid">{cards}</div></div></section>'
-    return head(title, SITE["desc"], SITE["kw"], path, ld=ld) + topbar(base, en) + header(base, "news", en) + body + footer(en)
+    total = len(NEWS)
+    npages = news_pages()
+    for page in range(1, npages + 1):
+        chunk = NEWS[(page - 1) * NEWS_PS: page * NEWS_PS]
+        if page == 1:
+            path = base + "/news.html"
+            pre = base + "/news/"
+            kind = "news_list"
+            title = ("News | " + SITE["brand"]) if en else ("新闻中心_公司动态与行业资讯-" + SITE["brand"])
+            h1 = "News" if en else "新闻中心"
+            sub = "News, deliveries and technical notes" if en else "公司动态 · 交付案例 · 行业资讯 · 技术文章"
+            desc = SITE["desc"]
+            crumb = [("Home" if en else "首页", "/"), ("News" if en else "新闻中心", None)]
+        else:
+            path = f"{base}/news/page/{page}.html"
+            pre = "../"
+            kind = "news_page"
+            title = (f"News Page {page} | " + SITE["brand"]) if en else (f"新闻中心第{page}页_" + SITE["brand"])
+            h1 = ("News - Page %d" if en else "新闻中心（第 %d 页）") % page
+            sub = (f"Page {page} of {npages}, {total} articles in total." if en else f"第 {page} / {npages} 页，共 {total} 篇文章")
+            desc = (f"News page {page} of {npages} ({total} articles): aircraft ground power units, deliveries, hangar projects and technical notes."
+                    if en else
+                    f"新闻中心第 {page} 页，共 {total} 篇：航空地面电源交付动态、机库配电项目、航空蓄电池充电机与行业技术文章。")
+            crumb = [("Home" if en else "首页", "/"), ("News" if en else "新闻中心", base + "/news.html"),
+                     (f"Page {page}" if en else f"第 {page} 页", None)]
+        cards = "".join(
+            f'<a class="ncard" href="{pre}{n["slug"]}.html"><div class="nc-date"><b>{n.get("md", "")}</b><i>{(n.get("date") or "2026")[:4]}</i></div>'
+            f'<div class="nc-b"><h3>{esc(n["title"])}</h3><p>{esc(n["desc"])}</p><span class="more">{"Read more +" if en else "查看详情 +"}</span></div></a>'
+            for n in chunk)
+        pager = ""
+        if npages > 1:
+            def pl(k, label, cur=False):
+                if cur:
+                    return f'<b style="padding:6px 12px;border-radius:4px;background:{SITE["accent"]};color:#fff">{label}</b>'
+                u = (base + "/news.html") if k == 1 else f"{base}/news/page/{k}.html"
+                return f'<a style="padding:6px 12px;border:1px solid #e3e9f0;border-radius:4px" href="{u}">{label}</a>'
+            bits = []
+            if page > 1:
+                bits.append(pl(page - 1, "Prev" if en else "上一页"))
+            nums = sorted(set([1, npages] + list(range(max(1, page - 2), min(npages, page + 2) + 1))))
+            prev = 0
+            for k in nums:
+                if k - prev > 1:
+                    bits.append('<span style="padding:6px 4px">…</span>')
+                bits.append(pl(k, str(k), k == page))
+                prev = k
+            if page < npages:
+                bits.append(pl(page + 1, "Next" if en else "下一页"))
+            pager = '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:28px;align-items:center">' + "".join(bits) + "</div>"
+        ld = [ld_breadcrumb(crumb)]
+        body = hero_block(base, h1, sub, CATS[2]["img"], crumb, en) + \
+            f'<section class="sec"><div class="container"><p class="note" style="margin-bottom:16px">' + \
+            (f"{total} articles · page {page} / {npages}" if en else f"共 {total} 篇文章 · 第 {page} / {npages} 页") + \
+            f'</p><div class="news-grid">{cards}</div>{pager}</div></section>' + \
+            f'<section class="sec sec-alt"><div class="container"><div class="cta-band" style="margin-top:0"><div><h3>' + \
+            ("Need a configuration for your site?" if en else "同样场景需要电源配置？") + '</h3><p>' + \
+            ("Send aircraft type and power demand, reply within 24 hours." if en else "留下机型与功率需求，24 小时内回复。") + \
+            f'</p></div><a class="btn" href="{EP}/contact.html">{"Contact Us" if en else "联系我们"}</a></div></div></section>'
+        w(path, head(title, desc, SITE["kw"], path, ld=ld) + topbar(base, en) + header(base, "news", en) + body + footer(en))
+        add_page(path, title, desc, kind)
 
 
-def build_news(n, base, en=False):
-    slug, dt, t, sm = n
+def _news_title(n):
+    t = n["title"]
+    sfx = SITE["brand"]
+    if len(t) + 1 + len(sfx) > 80:
+        sfx = "Nenghua"
+    tt = t + "_" + sfx
+    return tt
+
+
+def build_news(n, base, en=False, idx=0):
+    slug = n["slug"]
+    t, sm, dt = n["title"], n["desc"], n.get("date", "2026-01-01")
     path = f"{base}/news/{slug}.html"
+    blocks = ""
+    for h, ps in (n.get("body") or []):
+        if h:
+            blocks += f"<h2>{esc(h)}</h2>"
+        blocks += "".join(f"<p>{esc(x)}</p>" for x in ps)
+    rels = _rel_for(idx)
+    relhtml = ""
+    if rels:
+        relhtml = '<h3 class="h3">' + ("Related reading" if en else "相关阅读") + '</h3><ul class="feat-list">' + "".join(
+            f'<li><a href="{base}/news/{x["slug"]}.html">{esc(x["title"])}</a></li>' for x in rels) + "</ul>"
     ld = [{"@context": "https://schema.org", "@type": "NewsArticle", "headline": t, "description": sm,
-           "datePublished": "2026-" + dt, "dateModified": "2026-" + dt,
-           "author": {"@type": "Organization", "name": COMPANY["name"]}, "publisher": {"@type": "Organization", "name": COMPANY["name"]}},
-          ld_breadcrumb([("首页", "/"), ("新闻中心", base + "/news.html"), (t, path)])]
-    body = hero_block(base, t, sm, CATS[2]["img"], [("首页", "/"), ("新闻中心", base + "/news.html"), (t, None)], en) + f"""
+           "datePublished": dt, "dateModified": dt, "articleSection": n.get("cat") or ("News" if en else "新闻"),
+           "keywords": n.get("kw", ""),
+           "inLanguage": "en" if en else "zh-CN", "isAccessibleForFree": True,
+           "author": {"@type": "Organization", "name": COMPANY["name"] if not en else COMPANY["en"]},
+           "publisher": {"@type": "Organization", "name": COMPANY["name"] if not en else COMPANY["en"]},
+           "mainEntityOfPage": DOMAIN + path},
+          ld_breadcrumb([("Home" if en else "首页", "/"), ("News" if en else "新闻中心", base + "/news.html"), (t, path)])]
+    if rels:
+        ld[0]["relatedLink"] = [DOMAIN + f'{base}/news/{x["slug"]}.html' for x in rels[:4]]
+    body = hero_block(base, t, sm, (n.get("img") or CATS[2]["img"]), [("Home" if en else "首页", "/"), ("News" if en else "新闻中心", base + "/news.html"), (t, None)], en) + f"""
 <section class="sec"><div class="container article">
-<p class="lead">{esc(sm)}</p>
-<p>{esc(SITE['about'][0])}</p><p>{esc(SITE['about'][2])}</p>
-<div class="cta-band"><div><h3>同样场景需要电源配置？</h3><p>留下需求，24 小时内回复。</p></div><a class="btn" href="/contact.html">联系我们</a></div></div></section>"""
-    return head(t + "_" + SITE["brand"], sm, SITE["kw"], path, ld=ld) + topbar(base, en) + header(base, "news", en) + body + footer(en)
+{blocks}
+<p class="note">{"Figures are for planning reference; final values follow the technical agreement and factory test report." if en else "本文为技术说明，参数以项目技术协议与研发确认书为准。"}</p>
+{relhtml}
+<div class="cta-band"><div><h3>{"Need a configuration for your site?" if en else "同样场景需要电源配置？"}</h3><p>{"Send aircraft type and power demand, reply within 24 hours." if en else "留下机型与功率需求，24 小时内回复。"}</p></div><a class="btn" href="{EP}/contact.html">{"Contact Us" if en else "联系我们"}</a></div></div></section>"""
+    return head(_news_title(n), sm, n.get("kw") or SITE["kw"], path, ld=ld, kind=("news_bulk" if n.get("bulk") else "news_item")) + topbar(base, en) + header(base, "news", en) + body + footer(en)
 
 
 def build_faq(base, en=False):
@@ -571,27 +815,64 @@ def build_contact(base, en=False):
 
 # ----------------------------------------------------------------- SEO 文件
 def build_seo():
-    urls = []
-    for pg in PAGES:
-        urls.append(f"<url><loc>{DOMAIN}{pg['path']}</loc><lastmod>{pg['lastmod']}</lastmod><changefreq>weekly</changefreq><priority>{'1.0' if pg['path'] in ('/', '/en/') else '0.7'}</priority></url>")
-    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(urls) + "</urlset>"
-    w("/sitemap.xml", sm)
-    en_urls = [f"<url><loc>{DOMAIN}{p['path']}</loc><lastmod>{p['lastmod']}</lastmod></url>" for p in PAGES if p['path'].startswith('/en')]
-    if en_urls:
-        w("/en/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(en_urls) + "</urlset>")
-    w("/robots.txt", f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n" + (f"Sitemap: {DOMAIN}/en/sitemap.xml\n" if en_urls else ""))
+    SM_SHARD = 5000
+    AI_SHARD = 5000
+    for f in os.listdir(DOCS):
+        if f.startswith(("sitemap-", "ai-index-")) and f.endswith((".xml", ".json")):
+            os.remove(os.path.join(DOCS, f))
+
+    def sm_urls(pgs):
+        out = []
+        for pg in pgs:
+            pr = "1.0" if pg["path"] in ("/", "/en/") else ("0.6" if pg["kind"] in ("news_bulk", "news_page") else "0.7")
+            out.append(f"<url><loc>{DOMAIN}{pg['path']}</loc><lastmod>{pg['lastmod']}</lastmod><changefreq>weekly</changefreq><priority>{pr}</priority></url>")
+        return "".join(out)
+
+    chunks = [PAGES[i:i + SM_SHARD] for i in range(0, len(PAGES), SM_SHARD)] or [[]]
+    if len(chunks) == 1:
+        w("/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + sm_urls(chunks[0]) + "</urlset>")
+    else:
+        ix = []
+        for i, ch in enumerate(chunks, 1):
+            w(f"/sitemap-{i}.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + sm_urls(ch) + "</urlset>")
+            ix.append(f"<sitemap><loc>{DOMAIN}/sitemap-{i}.xml</loc><lastmod>{TODAY}</lastmod></sitemap>")
+        w("/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(ix) + "</sitemapindex>")
+    w("/robots.txt", f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
+
+    # llms.txt：核心页 + 最新 120 篇（全量见 sitemap / ai-index 分片）
     llms = [f"# {SITE['brand']} ({SITE['domain']})", "", f"> {SITE['desc']}", "", "## 产品分类"]
     for c in CATS:
-        llms.append(f"- {c['zh']}: {DOMAIN}{'' if EN else ''}/category/{c['slug']}.html — {c['desc']}")
+        llms.append(f"- {c['zh']}: {DOMAIN}/category/{c['slug']}.html — {c['desc']}")
     llms += ["", "## 关键页面", f"- 首页: {DOMAIN}/", f"- 产品中心: {DOMAIN}/products.html", f"- 解决方案: {DOMAIN}/solutions.html",
-             f"- 技术资讯: {DOMAIN}/tech.html", f"- 新闻中心: {DOMAIN}/news.html", f"- 联系我们: {DOMAIN}/contact.html", f"- FAQ: {DOMAIN}/faq.html"]
+             f"- 技术资讯: {DOMAIN}/tech.html", f"- 新闻中心: {DOMAIN}/news.html（共 {len(NEWS)} 篇）",
+             f"- 联系我们: {DOMAIN}/contact.html", f"- FAQ: {DOMAIN}/faq.html"]
     if not EN:
         llms.append(f"- English: {DOMAIN}/en/")
+    llms += ["", f"## 最新文章（共 {len(NEWS)} 篇，完整清单见 sitemap 分片）"]
+    for n in NEWS[:120]:
+        llms.append(f"- [{n['title']}]({DOMAIN}/news/{n['slug']}.html) — {n['date']}")
+    llms += ["", "## 数据索引", f"- sitemap: {DOMAIN}/sitemap.xml", f"- AI index: {DOMAIN}/ai-index.json（分片 ai-index-1.json 起）",
+             f"- RSS: {DOMAIN}/rss.xml"]
     w("/llms.txt", "\n".join(llms) + "\n")
+
+    # ai-index：核心页在顶层 pages，新闻/分页按 5000 条分片
+    news_pgs = [p for p in PAGES if p["kind"] in ("news_bulk", "news_page", "news_item", "news_list")]
+    core = [p for p in PAGES if p["kind"] not in ("news_bulk", "news_page", "news_item", "news_list")]
+    shards = []
+    for i, ch in enumerate([news_pgs[j:j + AI_SHARD] for j in range(0, len(news_pgs), AI_SHARD)], 1):
+        fn = f"ai-index-{i}.json"
+        w("/" + fn, json.dumps({"shard": i, "pages": [{"url": DOMAIN + p["path"], "title": p["title"], "type": p["kind"]} for p in ch]},
+                               ensure_ascii=False, separators=(",", ":")))
+        shards.append({"file": fn, "count": len(ch)})
     ai = {"site": SITE["domain"], "brand": SITE["brand"], "company": COMPANY["name"], "updated": TODAY,
-          "description": SITE["desc"], "pages": [{"url": DOMAIN + p["path"], "title": p["title"], "type": p["kind"]} for p in PAGES]}
-    w("/ai-index.json", json.dumps(ai, ensure_ascii=False, indent=1))
-    items = "".join(f"<item><title>{esc(n[2])}</title><link>{DOMAIN}{'' if EN else ''}/news/{n[0]}.html</link><pubDate>{'2026-' + n[1] + 'T08:00:00+08:00'}</pubDate><description>{esc(n[3])}</description></item>" for n in SITE["news"])
+          "description": SITE["desc"], "total": len(PAGES), "news_total": len(news_pgs), "shard_size": AI_SHARD,
+          "shards": shards, "pages": [{"url": DOMAIN + p["path"], "title": p["title"], "type": p["kind"]} for p in core]}
+    w("/ai-index.json", json.dumps(ai, ensure_ascii=False, separators=(",", ":")))
+
+    items = "".join(
+        f"<item><title>{esc(n['title'])}</title><link>{DOMAIN}/news/{n['slug']}.html</link>"
+        f"<pubDate>{n.get('date', '2026-01-01')}T08:00:00+08:00</pubDate><description>{esc(n['desc'])}</description></item>"
+        for n in NEWS[:60])
     w("/rss.xml", f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>{esc(SITE["brand"])}</title><link>{DOMAIN}/</link><description>{esc(SITE["desc"])}</description>{items}</channel></rss>')
     w("/CNAME", SITE["domain"] + "\n")
     w("/404.html", head("404 - " + SITE["brand"], SITE["desc"], SITE["kw"], "/404.html") + topbar("", EN) + header("", "", EN) +
@@ -637,9 +918,6 @@ def main():
         w("/tech.html", build_tech_list("", True)); add_page("/tech.html", "Technology", SITE["desc"], "tech")
         for a in SITE["articles"]:
             w(f"/tech/{a[0]}.html", build_article(a, "", True)); add_page(f"/tech/{a[0]}.html", a[1], a[2], "tech")
-        w("/news.html", build_news_list("", True)); add_page("/news.html", "News", SITE["desc"], "news")
-        for n in SITE["news"]:
-            w(f"/news/{n[0]}.html", build_news(n, "", True)); add_page(f"/news/{n[0]}.html", n[2], n[3], "news")
         w("/about.html", build_about("", True)); add_page("/about.html", "About", SITE["desc"], "about")
         w("/contact.html", build_contact("", True)); add_page("/contact.html", "Contact", SITE["desc"], "contact")
         w("/faq.html", build_faq("", True)); add_page("/faq.html", "FAQ", SITE["desc"], "faq")
@@ -659,9 +937,6 @@ def main():
         w("/tech.html", build_tech_list("", False)); add_page("/tech.html", "技术资讯", SITE["desc"], "tech")
         for a in SITE["articles"]:
             w(f"/tech/{a[0]}.html", build_article(a, "", False)); add_page(f"/tech/{a[0]}.html", a[1], a[2], "tech")
-        w("/news.html", build_news_list("", False)); add_page("/news.html", "新闻中心", SITE["desc"], "news")
-        for n in SITE["news"]:
-            w(f"/news/{n[0]}.html", build_news(n, "", False)); add_page(f"/news/{n[0]}.html", n[2], n[3], "news")
         w("/about.html", build_about("", False)); add_page("/about.html", "关于我们", SITE["desc"], "about")
         w("/contact.html", build_contact("", False)); add_page("/contact.html", "联系我们", SITE["desc"], "contact")
         w("/faq.html", build_faq("", False)); add_page("/faq.html", "常见问题", SITE["desc"], "faq")
@@ -677,8 +952,14 @@ def main():
             w(f"/en/solution/{s[0]}.html", build_solution(s, "/en", True)); add_page(f"/en/solution/{s[0]}.html", s[2], s[3], "solution")
         w("/en/about.html", build_about("/en", True)); add_page("/en/about.html", "About", SITE["desc"], "about")
         w("/en/contact.html", build_contact("/en", True)); add_page("/en/contact.html", "Contact", SITE["desc"], "contact")
+    # 新闻中心（分页列表 + 全量文章）
+    build_news_list("", EN)
+    for i, n in enumerate(NEWS):
+        pth = f"/news/{n['slug']}.html"
+        w(pth, build_news(n, "", EN, i))
+        add_page(pth, _news_title(n), n["desc"], "news_bulk" if n.get("bulk") else "news_item")
     build_seo()
-    print(f"[{SITE['domain']}] pages={len(PAGES)}")
+    print(f"[{SITE['domain']}] pages={len(PAGES)} news={len(NEWS)}")
 
 
 CSS = r"""
