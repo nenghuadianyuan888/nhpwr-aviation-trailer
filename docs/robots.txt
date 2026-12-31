@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Sitemap: https://trailer.nhpwr.com/sitemap.xml
+Sitemap: https://trailer.nhpwr.com/en/sitemap.xml

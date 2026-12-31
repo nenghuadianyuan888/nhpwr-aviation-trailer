@@ -1,0 +1,419 @@
+{
+ "site": "trailer.nhpwr.com",
+ "brand": "能华移动电源",
+ "company": "济南能华机电设备有限公司",
+ "updated": "2026-12-31",
+ "description": "济南能华提供航空GPU电源拖车、航空地面电源车、飞机直线加电设备、桥载电源、机库地面电源与航空电源租赁维保服务，覆盖30kVA~300kVA。",
+ "pages": [
+  {
+   "url": "https://trailer.nhpwr.com/",
+   "title": "航空GPU电源拖车_航空地面电源车_飞机直线加电设备_桥载电源-济南能华",
+   "type": "home"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/products.html",
+   "title": "产品中心",
+   "type": "products"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/category/gpu-trailer.html",
+   "title": "航空GPU电源拖车",
+   "type": "category"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/product/trailer-gpu-60kva.html",
+   "title": "60kVA 航空GPU电源拖车",
+   "type": "product"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/product/trailer-gpu-90kva.html",
+   "title": "90kVA 航空GPU电源拖车",
+   "type": "product"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/product/trailer-gpu-180kva.html",
+   "title": "180kVA 航空GPU电源拖车",
+   "type": "product"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/category/power-vehicle.html",
+   "title": "航空地面电源车",
+   "type": "category"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/product/vehicle-400hz-200kva.html",
+   "title": "200kVA 航空地面电源车",
+   "type": "product"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/product/vehicle-28v-30kw.html",
+   "title": "28V 航空地面电源车",
+   "type": "product"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/category/line-power.html",
+   "title": "飞机直线加电设备",
+   "type": "category"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/product/line-power-cabinet.html",
+   "title": "飞机直线加电配电柜",
+   "type": "product"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/product/line-power-box.html",
+   "title": "直线加电插座箱",
+   "type": "product"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/category/bridge-power.html",
+   "title": "桥载电源",
+   "type": "category"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/product/bridge-400hz-90kva.html",
+   "title": "桥载400Hz电源 90kVA",
+   "type": "product"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/product/bridge-28v-20kw.html",
+   "title": "桥载28V直流电源",
+   "type": "product"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/category/hangar-power.html",
+   "title": "机库地面电源与固定供电",
+   "type": "category"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/product/hangar-fixed-28v.html",
+   "title": "机库固定式28V直流电源",
+   "type": "product"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/product/hangar-fixed-400hz.html",
+   "title": "机库固定式400Hz电源",
+   "type": "product"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/category/accessories-service.html",
+   "title": "配件、租赁与维保",
+   "type": "category"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/product/gpu-cable.html",
+   "title": "航空地面电源电缆",
+   "type": "product"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/product/gpu-connector.html",
+   "title": "航空电源插头与连接器",
+   "type": "product"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/product/gpu-socket-box.html",
+   "title": "400Hz地面插座箱",
+   "type": "product"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/product/gpu-rental.html",
+   "title": "航空电源车租赁服务",
+   "type": "product"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/solutions.html",
+   "title": "解决方案",
+   "type": "solutions"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/solution/airport-bridge-retrofit.html",
+   "title": "机场桥载电源改造方案",
+   "type": "solution"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/solution/ga-hangar-power.html",
+   "title": "通航机库固定电源方案",
+   "type": "solution"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/solution/assembly-line-linepower.html",
+   "title": "总装线直线加电方案",
+   "type": "solution"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/solution/event-rental-support.html",
+   "title": "会展与试飞临时保障租赁方案",
+   "type": "solution"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/scenes.html",
+   "title": "应用场景",
+   "type": "scenes"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/scene/apron-turnaround.html",
+   "title": "机坪过站保障",
+   "type": "scene"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/scene/hangar-bay.html",
+   "title": "机库定检工位",
+   "type": "scene"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/scene/assembly-line.html",
+   "title": "总装线加电",
+   "type": "scene"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/scene/temporary-support.html",
+   "title": "临时保障与活动",
+   "type": "scene"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/tech.html",
+   "title": "技术资讯",
+   "type": "tech"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/tech/trailer-vs-fixed.html",
+   "title": "拖车式 GPU 与固定式电源怎么选",
+   "type": "tech"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/tech/bridge-power-guide.html",
+   "title": "桥载电源选型与改造要点",
+   "type": "tech"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/tech/line-power-design.html",
+   "title": "飞机直线加电设备的设计与验收",
+   "type": "tech"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/tech/gpu-rental-guide.html",
+   "title": "航空电源车租赁怎么选",
+   "type": "tech"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/tech/hangar-layout.html",
+   "title": "机库地面电源怎么布置",
+   "type": "tech"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/tech/cable-selection.html",
+   "title": "地面电源电缆与插头选型",
+   "type": "tech"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/news.html",
+   "title": "新闻中心",
+   "type": "news"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/news/2026-12-29-180kva-trailer.html",
+   "title": "180kVA 航空GPU电源拖车交付大型机场",
+   "type": "news"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/news/2026-12-23-bridge-power.html",
+   "title": "桥载400Hz电源完成登机桥加装",
+   "type": "news"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/news/2026-12-17-line-power.html",
+   "title": "总装线直线加电配电柜完成验收",
+   "type": "news"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/news/2026-12-11-ga-hangar.html",
+   "title": "通航机库固定电源项目交付",
+   "type": "news"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/news/2026-12-04-rental.html",
+   "title": "会展保障电源车租赁服务启动",
+   "type": "news"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/news/2026-11-27-cable.html",
+   "title": "航空地面电源电缆批量交付",
+   "type": "news"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/news/2026-11-19-hangar-400hz.html",
+   "title": "机库固定式 400Hz 电源完成安装",
+   "type": "news"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/news/2026-11-12-power-vehicle.html",
+   "title": "200kVA 航空地面电源车完成出厂测试",
+   "type": "news"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/about.html",
+   "title": "关于我们",
+   "type": "about"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/contact.html",
+   "title": "联系我们",
+   "type": "contact"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/faq.html",
+   "title": "常见问题",
+   "type": "faq"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/en/",
+   "title": "航空GPU电源拖车_航空地面电源车_飞机直线加电设备_桥载电源-济南能华",
+   "type": "home"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/en/products.html",
+   "title": "Products",
+   "type": "products"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/en/category/gpu-trailer.html",
+   "title": "Aviation GPU Power Trailer",
+   "type": "category"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/en/product/trailer-gpu-60kva.html",
+   "title": "60kVA Aviation GPU Trailer",
+   "type": "product"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/en/product/trailer-gpu-90kva.html",
+   "title": "90kVA Aviation GPU Trailer",
+   "type": "product"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/en/product/trailer-gpu-180kva.html",
+   "title": "180kVA Aviation GPU Trailer",
+   "type": "product"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/en/category/power-vehicle.html",
+   "title": "Aircraft Ground Power Vehicle",
+   "type": "category"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/en/product/vehicle-400hz-200kva.html",
+   "title": "200kVA Aircraft Ground Power Vehicle",
+   "type": "product"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/en/product/vehicle-28v-30kw.html",
+   "title": "28V Aircraft Ground Power Vehicle",
+   "type": "product"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/en/category/line-power.html",
+   "title": "Aircraft Line Power Equipment",
+   "type": "category"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/en/product/line-power-cabinet.html",
+   "title": "Aircraft Line Power Cabinet",
+   "type": "product"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/en/product/line-power-box.html",
+   "title": "Line Power Junction Box",
+   "type": "product"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/en/category/bridge-power.html",
+   "title": "Bridge-mounted Ground Power",
+   "type": "category"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/en/product/bridge-400hz-90kva.html",
+   "title": "Bridge-mounted 400Hz Power 90kVA",
+   "type": "product"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/en/product/bridge-28v-20kw.html",
+   "title": "Bridge-mounted 28V DC Power",
+   "type": "product"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/en/category/hangar-power.html",
+   "title": "Hangar Fixed Ground Power",
+   "type": "category"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/en/product/hangar-fixed-28v.html",
+   "title": "Hangar Fixed 28V DC Power",
+   "type": "product"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/en/product/hangar-fixed-400hz.html",
+   "title": "Hangar Fixed 400Hz Power",
+   "type": "product"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/en/category/accessories-service.html",
+   "title": "Accessories, Rental & Service",
+   "type": "category"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/en/product/gpu-cable.html",
+   "title": "Aircraft Ground Power Cable",
+   "type": "product"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/en/product/gpu-connector.html",
+   "title": "Aircraft Ground Power Connector",
+   "type": "product"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/en/product/gpu-socket-box.html",
+   "title": "400Hz Ground Socket Box",
+   "type": "product"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/en/product/gpu-rental.html",
+   "title": "Aircraft GPU Rental Service",
+   "type": "product"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/en/solutions.html",
+   "title": "Solutions",
+   "type": "solutions"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/en/solution/airport-bridge-retrofit.html",
+   "title": "Airport Bridge Power Retrofit",
+   "type": "solution"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/en/solution/ga-hangar-power.html",
+   "title": "GA Hangar Fixed Power Solution",
+   "type": "solution"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/en/solution/assembly-line-linepower.html",
+   "title": "Assembly Line Power Solution",
+   "type": "solution"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/en/solution/event-rental-support.html",
+   "title": "Event & Flight Test Rental",
+   "type": "solution"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/en/about.html",
+   "title": "About",
+   "type": "about"
+  },
+  {
+   "url": "https://trailer.nhpwr.com/en/contact.html",
+   "title": "Contact",
+   "type": "contact"
+  }
+ ]
+}
