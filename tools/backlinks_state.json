@@ -1,17 +1,17 @@
 {
  "rjcwild (TerraLink)": {
-  "last_date": "2027-01-01",
+  "last_date": "2027-01-02",
   "last_result": {
    "ok": true,
    "code": 200,
    "final": "https://rjcwild.xyz/add.php",
    "status": null
   },
-  "ok_count": 1,
-  "try_count": 1
+  "ok_count": 2,
+  "try_count": 2
  },
  "Zearches": {
-  "last_date": "2027-01-01",
+  "last_date": "2027-01-02",
   "last_result": {
    "ok": false,
    "code": 200,
@@ -19,7 +19,7 @@
    "status": "error"
   },
   "ok_count": 0,
-  "try_count": 1
+  "try_count": 2
  },
  "Jayde (Free listing)": {
   "last_date": "2027-01-01",
